@@ -1,3 +1,8 @@
 _: {
-  flake.modules.homeManager.fzf = import ../../../modules/home-manager/programs/fzf;
+  flake.modules.homeManager.fzf = {
+    programs.fzf = {
+      enable = true;
+      enableFishIntegration = true;
+    };
+  };
 }

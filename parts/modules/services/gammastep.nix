@@ -1,3 +1,8 @@
 _: {
-  flake.modules.homeManager.gammastep = import ../../../modules/home-manager/services/gammastep;
+  flake.modules.homeManager.gammastep = {
+    services.gammastep = {
+      enable = true;
+      provider = "geoclue2";
+    };
+  };
 }

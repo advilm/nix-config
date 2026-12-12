@@ -1,3 +1,5 @@
 _: {
-  flake.modules.nixos.zerotier = import ../../../modules/nixos/services/zerotier;
+  flake.modules.nixos.zerotier = {pkgs, ...}: {
+    environment.systemPackages = [pkgs.zerotierone];
+  };
 }

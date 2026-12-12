@@ -1,3 +1,8 @@
 _: {
-  flake.modules.nixos.virt-manager = import ../../../modules/nixos/programs/virt-manager;
+  flake.modules.nixos.virt-manager = {user, ...}: {
+    programs.virt-manager.enable = true;
+    users.users.${user}.extraGroups = ["libvirtd" "kvm"];
+    virtualisation.libvirtd.enable = true;
+    virtualisation.spiceUSBRedirection.enable = true;
+  };
 }

@@ -1,3 +1,6 @@
 _: {
-  flake.modules.nixos.docker = import ../../../modules/nixos/programs/docker;
+  flake.modules.nixos.docker = {user, ...}: {
+    virtualisation.docker.enable = true;
+    users.users.${user}.extraGroups = ["docker"];
+  };
 }

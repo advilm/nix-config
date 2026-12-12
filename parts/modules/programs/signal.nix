@@ -1,3 +1,5 @@
 _: {
-  flake.modules.homeManager.signal = import ../../../modules/home-manager/programs/signal;
+  flake.modules.homeManager.signal = {pkgs, ...}: {
+    home.packages = [pkgs.signal-desktop];
+  };
 }

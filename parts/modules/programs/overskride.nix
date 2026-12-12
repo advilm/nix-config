@@ -1,3 +1,5 @@
 _: {
-  flake.modules.homeManager.overskride = import ../../../modules/home-manager/programs/overskride;
+  flake.modules.homeManager.overskride = {pkgs, ...}: {
+    home.packages = [pkgs.overskride];
+  };
 }

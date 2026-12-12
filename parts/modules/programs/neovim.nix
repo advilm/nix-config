@@ -1,3 +1,6 @@
 _: {
-  flake.modules.homeManager.neovim = import ../../../modules/home-manager/programs/neovim;
+  flake.modules.homeManager.neovim = {customPackages, ...}: {
+    home.packages = [customPackages.neovim];
+    home.sessionVariables.EDITOR = "nvim";
+  };
 }

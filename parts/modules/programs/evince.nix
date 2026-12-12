@@ -1,3 +1,6 @@
 _: {
-  flake.modules.homeManager.evince = import ../../../modules/home-manager/programs/evince;
+  flake.modules.homeManager.evince = {pkgs, ...}: {
+    home.packages = [pkgs.evince];
+    xdg.mimeApps.defaultApplications."application/pdf" = ["org.gnome.Evince.desktop"];
+  };
 }

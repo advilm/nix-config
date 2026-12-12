@@ -1,3 +1,5 @@
 _: {
-  flake.modules.homeManager.brightnessctl = import ../../../modules/home-manager/programs/brightnessctl;
+  flake.modules.homeManager.brightnessctl = {pkgs, ...}: {
+    home.packages = [pkgs.brightnessctl];
+  };
 }
