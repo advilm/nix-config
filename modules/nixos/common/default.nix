@@ -75,7 +75,7 @@ in {
     wget
   ];
 
-  documentation.man.generateCaches = false;
+  documentation.man.cache.enable = false;
 
   programs.fish.enable = true;
   programs.gnupg.agent.enable = true;

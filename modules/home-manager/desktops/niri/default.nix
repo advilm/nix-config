@@ -239,7 +239,7 @@ in {
         default-floating-position x=10 y=10 relative-to="bottom-right"
     }
 
-    spawn-at-startup "${getLib pkgs.xfce.xfce4-notifyd}/xfce4/notifyd/xfce4-notifyd"
+    spawn-at-startup "${getLib pkgs.xfce4-notifyd}/xfce4/notifyd/xfce4-notifyd"
 
     environment {
         _JAVA_AWT_WM_NONREPARENTING "1"
@@ -330,6 +330,6 @@ in {
 
   home.packages = with pkgs; [
     wl-clipboard
-    xfce.xfce4-notifyd
+    xfce4-notifyd
   ];
 }
