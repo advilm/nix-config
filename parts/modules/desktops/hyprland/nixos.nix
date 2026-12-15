@@ -1,12 +1,14 @@
 _: {
-  programs.hyprland.enable = true;
-  programs.hyprland.withUWSM = true;
+  flake.modules.nixos.hyprland = _: {
+    programs.hyprland.enable = true;
+    programs.hyprland.withUWSM = true;
 
-  programs.fish.loginShellInit = ''
-    if uwsm check may-start
-      exec uwsm start default
-    end
-  '';
+    programs.fish.loginShellInit = ''
+      if uwsm check may-start
+        exec uwsm start default
+      end
+    '';
 
-  services.playerctld.enable = true;
+    services.playerctld.enable = true;
+  };
 }

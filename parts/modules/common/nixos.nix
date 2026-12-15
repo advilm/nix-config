@@ -1,106 +1,105 @@
-# Edit this configuration file to define what should be installed on
-# your system. Help is available in the configuration.nix(5) man page, on
-# https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
-{
-  lib,
-  pkgs,
-  inputs,
-  user,
-  host,
-  config,
-  ...
-}: let
-  cfg = config.advil.common;
-in {
-  options.advil.common.sudo.wheelNeedsPassword = lib.mkOption {
-    type = lib.types.bool;
-    default = true;
-    description = "Whether wheel members need a password for sudo.";
-  };
+_: {
+  flake.modules.nixos.common = {
+    lib,
+    pkgs,
+    inputs,
+    user,
+    host,
+    config,
+    ...
+  }: let
+    cfg = config.advil.common;
+  in {
+    options.advil.common.sudo.wheelNeedsPassword = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Whether wheel members need a password for sudo.";
+    };
 
-  options.advil.common.networking.useNetworkManager = lib.mkOption {
-    type = lib.types.bool;
-    default = true;
-    description = "Whether to manage networking with NetworkManager.";
-  };
+    options.advil.common.networking.useNetworkManager = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Whether to manage networking with NetworkManager.";
+    };
 
-  config = {
-    nixpkgs.config.allowUnfree = true;
+    config = {
+      nixpkgs.config.allowUnfree = true;
 
-    hardware.enableRedistributableFirmware = true;
+      hardware.enableRedistributableFirmware = true;
 
-    nix = {
-      package = pkgs.lixPackageSets.latest.lix;
-      settings = {
-        experimental-features = [
-          "nix-command"
-          "flakes"
-        ];
-        auto-optimise-store = true;
-        trusted-users = [user];
-      };
-      # use nixpkgs from flake for nix commands
-      nixPath = ["nixpkgs=${inputs.nixpkgs}"];
-      registry.nixpkgs = {
-        from = {
-          id = "nixpkgs";
-          type = "indirect";
+      nix = {
+        package = pkgs.lixPackageSets.latest.lix;
+        settings = {
+          experimental-features = [
+            "nix-command"
+            "flakes"
+          ];
+          auto-optimise-store = true;
+          trusted-users = [user];
         };
-        flake = inputs.nixpkgs;
+        # use nixpkgs from flake for nix commands
+        nixPath = ["nixpkgs=${inputs.nixpkgs}"];
+        registry.nixpkgs = {
+          from = {
+            id = "nixpkgs";
+            type = "indirect";
+          };
+          flake = inputs.nixpkgs;
+        };
       };
-    };
 
-    boot = {
-      loader.systemd-boot.enable = true;
-      loader.efi.canTouchEfiVariables = true;
+      boot = {
+        loader.systemd-boot.enable = true;
+        loader.efi.canTouchEfiVariables = true;
 
-      kernelParams = ["quiet" "loglevel=3" "systemd.show_status=auto" "rd.udev.log_level=3"];
+        kernelParams = ["quiet" "loglevel=3" "systemd.show_status=auto" "rd.udev.log_level=3"];
 
-      kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
+        kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
 
-      tmp.useTmpfs = true;
-    };
-
-    networking = {
-      hostName = host;
-      networkmanager = {
-        enable = cfg.networking.useNetworkManager;
-        wifi.backend = "iwd";
+        tmp.useTmpfs = true;
       };
+
+      networking = {
+        hostName = host;
+        networkmanager = {
+          enable = cfg.networking.useNetworkManager;
+          wifi.backend = "iwd";
+        };
+      };
+
+      hardware.facter.detected.dhcp.enable = false;
+
+      i18n.defaultLocale = "en_US.UTF-8";
+      time.timeZone = "America/Los_Angeles";
+      console.keyMap = lib.mkDefault "us";
+
+      users.users.${user} = {
+        isNormalUser = true;
+        shell = pkgs.fish;
+        extraGroups = ["wheel" "networkmanager"];
+      };
+
+      environment.systemPackages = with pkgs; [
+        git
+        vim
+        wget
+      ];
+
+      documentation.man.cache.enable = false;
+
+      programs.fish.enable = true;
+      programs.gnupg.agent.enable = true;
+      programs.nix-index = {
+        enable = true;
+        enableFishIntegration = true;
+      };
+
+      security.sudo.wheelNeedsPassword = cfg.sudo.wheelNeedsPassword;
+
+      # Most users should NEVER change this value after the initial install, for any reason,
+      # even if you've upgraded your system to a new NixOS release.
+      # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion.
+      system.stateVersion = "25.05";
     };
-
-    hardware.facter.detected.dhcp.enable = false;
-
-    i18n.defaultLocale = "en_US.UTF-8";
-    time.timeZone = "America/Los_Angeles";
-    console.keyMap = lib.mkDefault "us";
-
-    users.users.${user} = {
-      isNormalUser = true;
-      shell = pkgs.fish;
-      extraGroups = ["wheel" "networkmanager"];
-    };
-
-    environment.systemPackages = with pkgs; [
-      git
-      vim
-      wget
-    ];
-
-    documentation.man.cache.enable = false;
-
-    programs.fish.enable = true;
-    programs.gnupg.agent.enable = true;
-    programs.nix-index = {
-      enable = true;
-      enableFishIntegration = true;
-    };
-
-    security.sudo.wheelNeedsPassword = cfg.sudo.wheelNeedsPassword;
-
-    # Most users should NEVER change this value after the initial install, for any reason,
-    # even if you've upgraded your system to a new NixOS release.
-    # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion.
-    system.stateVersion = "25.05";
   };
 }

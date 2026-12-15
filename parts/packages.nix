@@ -3,7 +3,7 @@
     packages = let
       mkNvfConfiguration = inputs.nvf.lib.neovimConfiguration {
         inherit pkgs;
-        modules = [../modules/nvf];
+        modules = [./modules/programs/neovim/_nvf];
       };
     in {
       inherit (mkNvfConfiguration) neovim;
