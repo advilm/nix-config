@@ -1,11 +1,12 @@
 {
-  lib,
   pkgs,
-  moduleSettings,
+  config,
   ...
 }: let
-  accentColor = lib.attrByPath ["theme" "accentColor"] "#82AAFF" moduleSettings;
+  inherit (config.advil.theme) accentColor;
 in {
+  imports = [../../../misc/theme];
+
   home.packages = with pkgs;
     [
       font-awesome

@@ -1,12 +1,12 @@
 {
   lib,
   pkgs,
-  moduleSettings,
+  config,
   customPackages,
   ...
 }: let
   inherit (lib) getExe getExe' getLib;
-  accentColor = lib.attrByPath ["theme" "accentColor"] "#82AAFF" moduleSettings;
+  inherit (config.advil.theme) accentColor;
 
   alacritty = pkgs.writeShellScript "spawn-alacritty" ''
     if pgrep -x alacritty >/dev/null; then
@@ -54,7 +54,11 @@
     fi
   '';
 in {
-  imports = [../shared/waybar];
+  imports = [
+    ../../misc/theme
+    ../shared/waybar
+  ];
+
   xdg.configFile."niri/config.kdl".text = ''
     prefer-no-csd
     input {

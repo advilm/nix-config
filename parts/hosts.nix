@@ -186,14 +186,20 @@
       {self', ...}:
         inputs.nixpkgs.lib.nixosSystem {
           specialArgs = {
-            inherit inputs host user moduleSettings;
+            inherit inputs host user;
             nixpkgs = inputs.nixpkgs;
             userConfig = config.flake.users.${user};
 
             customPackages = self'.packages;
           };
           modules =
-            [{imports = mkNixosImports hostConfig;}]
+            [
+              {
+                imports = mkNixosImports hostConfig;
+                # Empty settings only select a feature.
+                advil = lib.filterAttrs (_: settings: settings != {}) moduleSettings;
+              }
+            ]
             ++ lib.optionals enableHomeManager [
               inputs.home-manager.nixosModules.home-manager
               {
@@ -205,7 +211,7 @@
                   ({modulesPath, ...}: {disabledModules = ["${modulesPath}/programs/anyrun.nix"];})
                 ];
                 home-manager.extraSpecialArgs = {
-                  inherit inputs user moduleSettings;
+                  inherit inputs user;
                   userConfig = config.flake.users.${user};
 
                   customPackages = self'.packages;

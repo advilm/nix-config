@@ -1,10 +1,11 @@
 {
   lib,
   pkgs,
-  moduleSettings,
+  config,
   ...
 }: {
   imports = [
+    ../../misc/theme
     ../shared/waybar
   ];
 
@@ -32,7 +33,7 @@
         border_size = 2;
         gaps_in = 2;
         gaps_out = 4;
-        "col.active_border" = "rgb(${lib.removePrefix "#" (lib.attrByPath ["theme" "accentColor"] "#82AAFF" moduleSettings)})";
+        "col.active_border" = "rgb(${lib.removePrefix "#" config.advil.theme.accentColor})";
         no_focus_fallback = true;
       };
       decoration = {
