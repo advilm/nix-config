@@ -22,4 +22,6 @@
       ",XF86MonBrightnessUp, exec, brightnessctl set -e 5+%"
     ];
   };
+
+  home.stateVersion = "25.05";
 }
