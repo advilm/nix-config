@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{lib, pkgs, ...}: {
   home.packages = with pkgs; [
     intel-gpu-tools
   ];
@@ -18,8 +18,8 @@
       workspace_swipe_cancel_ratio = 0.01;
     };
     binde = [
-      ",XF86MonBrightnessDown, exec, brightnessctl set -e 5-%"
-      ",XF86MonBrightnessUp, exec, brightnessctl set -e 5+%"
+      ",XF86MonBrightnessDown, exec, ${lib.getExe pkgs.brightnessctl} set -e 5-%"
+      ",XF86MonBrightnessUp, exec, ${lib.getExe pkgs.brightnessctl} set -e 5+%"
     ];
   };
 

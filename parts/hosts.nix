@@ -84,7 +84,6 @@
 
           alacritty = {};
           anyrun = {};
-          brightnessctl = {};
           evince = {};
           firefox = {};
           fzf = {};

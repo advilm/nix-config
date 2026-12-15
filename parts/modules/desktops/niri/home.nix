@@ -21,13 +21,14 @@ in {
 
     notify-call = getExe customPackages.notify-call;
 
+    brightnessctl = getExe pkgs.brightnessctl;
     changeBrightness = pkgs.writeShellScript "change-brightness" ''
       if [ "$1" = "up" ]; then
-        brightnessctl set +5%
+        ${brightnessctl} set +5%
       elif [ "$1" = "down" ]; then
-        brightnessctl set 5%-
+        ${brightnessctl} set 5%-
       fi
-      brightness="$(brightnessctl -m | cut -d, -f4 | tr -d %)"
+      brightness="$(${brightnessctl} -m | cut -d, -f4 | tr -d %)"
       ${notify-call} -i display-brightness-symbolic -R brightness --hint int:value:"$brightness" -t 2000 ""
     '';
 
