@@ -175,7 +175,13 @@
     inherit (hostConfig) system user;
     moduleSettings = hostConfig.profile.modules;
     enableHomeManager = hostConfig.profile.enableHomeManager or true;
+    knownModules =
+      builtins.attrNames config.flake.modules.nixos
+      ++ lib.optionals enableHomeManager (builtins.attrNames config.flake.modules.homeManager);
+    unknownModules = lib.subtractLists knownModules (builtins.attrNames moduleSettings);
   in
+    assert lib.assertMsg (unknownModules == [])
+      "Unknown or unavailable modules for host '${host}': ${lib.concatStringsSep ", " unknownModules}";
     withSystem system (
       {self', ...}:
         inputs.nixpkgs.lib.nixosSystem {
