@@ -1,10 +1,14 @@
-{config, ...}: let
+{
+  config,
+  user,
+  ...
+}: let
   db_hostname = "postgres-immich";
   db_port = "5432";
   db_username = "immich";
   db_database_name = "immich";
 
-  immich_version = "v3";
+  immich_version = "v4";
   upload_location = "/zp0/photos";
   db_data_location = "/zp0/databases/immich";
 in {
@@ -92,7 +96,7 @@ in {
       postgres-immich = {
         service = {
           container_name = "postgres-immich";
-          image = "ghcr.io/immich-app/postgres:18-vectorchord0.5.3";
+          image = "ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade";
           restart = "unless-stopped";
           env_file = [config.sops.templates."immich.env".path];
           environment = {
@@ -102,6 +106,7 @@ in {
           };
           volumes = [
             "${db_data_location}:/var/lib/postgresql"
+            "/home/${user}/services/immich/cache:/cache"
           ];
         };
         out = {
